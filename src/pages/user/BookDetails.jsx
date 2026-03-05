@@ -25,7 +25,8 @@ const Image = styled.img`
   border-radius: 8px;
 
   @media (max-width: 768px) {
-    width: 100%;
+    width: 50%;
+    height:30vh;
   }
 `;
 
@@ -79,6 +80,12 @@ const Button = styled.button`
   color: white;
   cursor: pointer;
 `;
+const Centere=styled.button`
+display:flex;
+justify-content:center;
+background: ${({ theme }) => theme.background};
+border:none;
+`
 
 const BookDetails = () => {
   const { id } = useParams();
@@ -115,7 +122,9 @@ const BookDetails = () => {
       {toast && <Toast message={toast} />}
 
       <Container>
-        <Image src={book.image} />
+        <Centere>
+          <Image src={book.image} />
+        </Centere>
 
         <Details>
           <Title>{book.title}</Title>

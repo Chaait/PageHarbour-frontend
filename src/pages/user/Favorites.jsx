@@ -19,13 +19,27 @@ const Card = styled.div`
   border: 1px solid ${({ theme }) => theme.border};
   padding: 10px;
   border-radius: 6px;
+      @media (max-width: 768px) {
+    height: 280px;
+    width:180px;
+  }
 `;
 
 const Image = styled.img`
   width: 100%;
   height: 75%;
   object-fit: cover;
+   @media (max-width: 768px) {
+    width: 100%;
+    height:180px;
+  }
 `;
+const Centere=styled.button`
+display:flex;
+justify-content:center;
+background: ${({ theme }) => theme.background};
+border:none;
+`
 
 const IconBtn = styled.div`
   cursor: pointer;
@@ -55,10 +69,11 @@ const Favorites = () => {
       <Grid>
         {favorites.map(book => (
           <Card key={book._id}>
+            <Centere>
             <Image
               src={book.image}
               onClick={() => navigate(`/books/${book._id}`)}
-            />
+            /></Centere>
             <h4>{book.title}</h4>
             <p>₹{book.price}</p>
 

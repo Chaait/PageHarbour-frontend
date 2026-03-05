@@ -26,6 +26,10 @@ const Wrapper = styled.div`
 const Image = styled.img`
   width:300px;
   border-radius:10px;
+  @media (max-width: 768px) {
+    width: 50%;
+    height:30vh;
+  }
 `;
 
 const Info = styled.div`
@@ -67,7 +71,12 @@ const UpdateBtn = styled.button`
   border-radius:6px;
   cursor:pointer;
 `;
-
+const Centere=styled.button`
+display:flex;
+justify-content:center;
+background: ${({ theme }) => theme.background};
+border:none;
+`
 const DeleteBtn = styled.button`
   padding:10px 20px;
   border:none;
@@ -153,8 +162,9 @@ const AdminBookDetails = () => {
         {toast && <Toast message={toast} />}
 
       <Wrapper>
-
-        <Image src={book.image} alt={book.title}/>
+        <Centere>
+          <Image src={book.image} alt={book.title}/>
+        </Centere>
 
         <Info>
 
